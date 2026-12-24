@@ -14,5 +14,8 @@ dependencies = []
 [project.scripts]
 hera = "hera:main"
 
+[project.optional-dependencies]
+mcp = ["mcp>=2.0"]
+
 [tool.setuptools]
-py-modules = ["hera"]
+py-modules = ["hera", "hera_mcp"]

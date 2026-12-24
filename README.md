@@ -40,6 +40,36 @@ Download URLs redirect to `s3.dword.xyz` (Garage S3) with a presigned
 `AWS4-HMAC-SHA256` query. The `hash` parameter is the file's MD5 — verify
 integrity locally against it.
 
+## MCP server
+
+`hera_mcp.py` exposes the same functionality over MCP (stdio) for coding agents.
+Requires `pip install mcp` (the CLI itself is stdlib-only).
+
+| Tool | Description |
+|---|---|
+| `list_games` | Tracked games catalog |
+| `get_history` | Snapshot history for a game |
+| `get_files` | Per-file md5/size/state for a snapshot |
+| `download_files` | Fetch files into a dir, md5-verified |
+| `check_latest` | Newest snapshot + changed files |
+
+Register (Devin CLI):
+
+```bash
+devin mcp add hera -s user -- python /path/to/hera_mcp.py
+```
+
+Or in `mcp_config.json` (`mcpServers`):
+
+```json
+"hera": {
+  "command": "python",
+  "args": ["C:\\path\\to\\hera_mcp.py"]
+}
+```
+
+Works with any MCP client that supports stdio servers.
+
 ## Install
 
 No dependencies. Requires Python 3.10+.
